@@ -1,0 +1,291 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: #020204;
+  color: #f4f6fb;
+  font-family: "Courier New", Courier, monospace;
+  user-select: none;
+  touch-action: none;
+}
+
+#game-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+#scene {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+#top-bar {
+  position: fixed;
+  top: 12px;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.telemetry {
+  display: flex;
+  gap: 14px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: #8f9bb3;
+  background: rgba(6, 8, 14, 0.72);
+  border: 1px solid rgba(255, 92, 40, 0.28);
+  padding: 6px 12px;
+  border-radius: 6px;
+  backdrop-filter: blur(6px);
+}
+
+.telemetry strong {
+  color: #ff6a33;
+  font-weight: 700;
+}
+
+.top-actions {
+  display: flex;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+.icon-btn {
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  background: rgba(8, 10, 18, 0.78);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.icon-btn:hover,
+.icon-btn:active {
+  border-color: #ff5a26;
+  background: rgba(255, 90, 38, 0.2);
+}
+
+#nokia-score-hud {
+  position: fixed;
+  left: 18px;
+  bottom: 18px;
+  z-index: 10;
+  pointer-events: none;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
+}
+
+#score-value {
+  font-size: clamp(28px, 5vw, 44px);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #ffffff;
+  line-height: 1;
+}
+
+#best-value {
+  margin-top: 4px;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: #3fa9ff;
+}
+
+#mobile-dpad {
+  display: none;
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  width: 144px;
+  height: 144px;
+  z-index: 12;
+}
+
+.dpad-btn {
+  position: absolute;
+  width: 46px;
+  height: 46px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(12, 14, 22, 0.72);
+  color: #ffffff;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+}
+
+.dpad-btn:active {
+  background: rgba(255, 90, 38, 0.45);
+  border-color: #ff6a33;
+}
+
+.dpad-up { top: 0; left: 49px; }
+.dpad-down { bottom: 0; left: 49px; }
+.dpad-left { top: 49px; left: 0; }
+.dpad-right { top: 49px; right: 0; }
+
+#overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(2, 3, 7, 0.8);
+  backdrop-filter: blur(6px);
+  padding: 20px;
+}
+
+#overlay.visible {
+  display: flex;
+}
+
+.overlay-panel {
+  width: 100%;
+  max-width: 360px;
+  background: rgba(10, 12, 18, 0.94);
+  border: 1px solid rgba(255, 90, 38, 0.45);
+  border-radius: 12px;
+  padding: 26px 22px;
+  text-align: center;
+  box-shadow: 0 0 40px rgba(255, 72, 24, 0.16);
+}
+
+.brand-tag {
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  color: #38a8ff;
+  margin-bottom: 8px;
+}
+
+#overlay-title {
+  font-size: 30px;
+  letter-spacing: 0.12em;
+  color: #ff5b24;
+  margin-bottom: 6px;
+}
+
+#overlay-sub {
+  font-size: 12px;
+  color: #9aa6be;
+  margin-bottom: 18px;
+}
+
+.mode-row {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+
+.mode-btn {
+  flex: 1;
+  padding: 9px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.04);
+  color: #b7c2d6;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+}
+
+.mode-btn.active {
+  border-color: #38a8ff;
+  background: rgba(56, 168, 255, 0.18);
+  color: #ffffff;
+}
+
+#final-stats {
+  display: flex;
+  justify-content: space-around;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 10px 8px;
+  margin-bottom: 18px;
+  font-size: 11px;
+  color: #9aa6be;
+}
+
+#final-stats strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 16px;
+  color: #ffffff;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.primary-btn {
+  width: 100%;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #ff4518, #ff8826);
+  color: #08090c;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  cursor: pointer;
+  transition: transform 0.12s, filter 0.15s;
+}
+
+.primary-btn:hover {
+  filter: brightness(1.12);
+}
+
+.primary-btn:active {
+  transform: scale(0.98);
+}
+
+.controls-hint {
+  margin-top: 14px;
+  font-size: 10px;
+  color: #707c94;
+  line-height: 1.5;
+}
+
+@media (hover: none), (max-width: 768px) {
+  #mobile-dpad {
+    display: block;
+  }
+
+  .telemetry {
+    gap: 8px;
+    font-size: 10px;
+    padding: 5px 8px;
+  }
+
+  #nokia-score-hud {
+    left: 16px;
+    bottom: 24px;
+  }
+}
