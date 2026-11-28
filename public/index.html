@@ -2,57 +2,56 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Nokia Snake Xenzia 3D — Physics Edition</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Snake 3D</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div id="game-wrapper">
-    <canvas id="scene"></canvas>
+  <div id="app">
+    <canvas id="canvas3d"></canvas>
 
-    <div id="top-bar">
-      <div class="telemetry">
-        <span>VEL <strong id="stat-vel">4.2</strong></span>
-        <span>G-FORCE <strong id="stat-g">0.00</strong></span>
-        <span>DECAY <strong id="stat-decay">100%</strong></span>
+    <header id="hud-top">
+      <div id="telemetry">
+        <span>SPD <strong id="hud-spd">4.8</strong></span>
+        <span>G <strong id="hud-g">0.00</strong></span>
+        <span>ORB <strong id="hud-orb">100%</strong></span>
       </div>
-      <div class="top-actions">
-        <button id="btn-pause" class="icon-btn" aria-label="Pause">II</button>
-        <button id="btn-restart-top" class="icon-btn" aria-label="Restart">↻</button>
+      <div id="hud-actions">
+        <button id="btn-pause" class="hud-btn" type="button" aria-label="Pause">II</button>
+        <button id="btn-restart" class="hud-btn" type="button" aria-label="Restart">↻</button>
       </div>
+    </header>
+
+    <div id="score-box">
+      <div id="score-val">0</div>
+      <div id="best-val">BEST 0</div>
     </div>
 
-    <div id="nokia-score-hud">
-      <div id="score-value">0</div>
-      <div id="best-value">BEST 0</div>
+    <div id="dpad" aria-label="Controls">
+      <button class="pad-btn pad-up" type="button" data-dir="UP">▲</button>
+      <button class="pad-btn pad-left" type="button" data-dir="LEFT">◀</button>
+      <button class="pad-btn pad-right" type="button" data-dir="RIGHT">▶</button>
+      <button class="pad-btn pad-down" type="button" data-dir="DOWN">▼</button>
     </div>
 
-    <div id="mobile-dpad" aria-label="Directional controls">
-      <button class="dpad-btn dpad-up" data-dir="UP">▲</button>
-      <button class="dpad-btn dpad-left" data-dir="LEFT">◀</button>
-      <button class="dpad-btn dpad-right" data-dir="RIGHT">▶</button>
-      <button class="dpad-btn dpad-down" data-dir="DOWN">▼</button>
-    </div>
+    <div id="overlay" class="open">
+      <div class="menu-card">
+        <h1 id="menu-title">SNAKE 3D</h1>
 
-    <div id="overlay" class="visible">
-      <div class="overlay-panel">
-        <div class="brand-tag">NOKIA XENZIA // 3D PHYSICS</div>
-        <h1 id="overlay-title">SNAKE 3D</h1>
-        <p id="overlay-sub">Hardcore Kinematics &amp; Field Physics</p>
-
-        <div class="mode-row">
-          <button class="mode-btn" data-mode="standard">HARD</button>
-          <button class="mode-btn active" data-mode="extreme">EXTREME</button>
+        <div id="end-summary" class="hidden">
+          <div><span>SCORE</span><strong id="end-score">0</strong></div>
+          <div><span>LENGTH</span><strong id="end-len">4</strong></div>
+          <div><span>MAX G</span><strong id="end-g">0.00</strong></div>
         </div>
 
-        <div id="final-stats" class="hidden">
-          <div>SCORE <strong id="final-score">0</strong></div>
-          <div>LENGTH <strong id="final-len">4</strong></div>
-          <div>PEAK G <strong id="final-g">0.00</strong></div>
+        <div class="diff-grid" role="group" aria-label="Difficulty">
+          <button class="diff-btn" type="button" data-mode="easy">EASY</button>
+          <button class="diff-btn active" type="button" data-mode="medium">MEDIUM</button>
+          <button class="diff-btn" type="button" data-mode="hard">HARD</button>
+          <button class="diff-btn" type="button" data-mode="extreme">EXTREME</button>
         </div>
 
-        <button id="btn-start" class="primary-btn">PLAY</button>
-        <div class="controls-hint">PC: Arrows / WASD · Space Pause &nbsp;|&nbsp; Mobile: Swipe / D-Pad</div>
+        <button id="btn-play" type="button">PLAY</button>
       </div>
     </div>
   </div>
